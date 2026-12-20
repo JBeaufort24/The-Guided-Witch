@@ -349,7 +349,7 @@
         </section>
         
         <!-- FOOTER SECTION -->
-    <footer class="site-footer">
+        <footer class="site-footer">
         <div class="container footer-flex">
             <div style="display: flex; align-items: center; gap: 0.75rem;">
                 <div class="logo-icon-bg" style="width: 2rem; height: 2rem;">
@@ -371,54 +371,67 @@
         </div>
     </footer>
 
-    <!-- SHOPPING CART MODAL SLIDE-OUT -->
-    <div id="cart-modal" class="cart-modal hidden">
-        <div class="cart-drawer">
-            <div>
-                <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid #1e293b;">
-                    <h3 style="font-family: var(--font-serif); font-weight: 700; font-size: 1.125rem; color: rgb(200, 200, 200); display: flex; align-items: center; gap: 0.5rem;">
-                        <i class="fa-solid fa-bag-shopping" style="color: var(--color-witch-gold);"></i> Your Shopping Bag
-                    </h3>
-                    <button onclick="toggleCartModal()" style="background: none; border: none; color: var(--color-text-muted); font-size: 1.125rem; cursor: pointer;">
-                        <i class="fa-solid fa-xmark"></i>
+        <!-- SHOPPING CART MODAL SLIDE-OUT -->
+        <div id="cart-modal" class="cart-modal hidden">
+            <div class="cart-drawer">
+                <div>
+                    <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid #1e293b;">
+                        <h3 style="font-family: var(--font-serif); font-weight: 700; font-size: 1.125rem; color: rgb(200, 200, 200); display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fa-solid fa-bag-shopping" style="color: var(--color-witch-gold);"></i> Your Shopping Bag
+                        </h3>
+                        <button onclick="toggleCartModal()" style="background: none; border: none; color: var(--color-text-muted); font-size: 1.125rem; cursor: pointer;">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <div id="cart-items-container" style="padding-top: 1rem; padding-bottom: 1rem; display: flex; flex-direction: column; gap: 0.75rem; overflow-y: auto; max-height: 60vh;">
+                        <p style="font-size: 0.75rem; color: var(--color-text-muted); text-align: center; padding: 2rem 0; font-weight: 300;">Your bag is currently empty.</p>
+                    </div>
+                </div>
+                <div style="border-top: 1px solid #1e293b; padding-top: 1rem; display: flex; flex-direction: column; gap: 0.75rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem; font-weight: 600;">
+                        <span style="color: #cbd5e1;">Total (Including SA Delivery):</span>
+                        <span id="cart-total" style="font-family: var(--font-serif); color: #fde047; font-size: 1.125rem;">R0</span>
+                    </div>
+                
+                    <!-- Existing WhatsApp Checkout Button -->
+                    <button onclick="checkoutWhatsApp()" class="btn-whatsapp" style="justify-content: center; width: 100%; padding: 0.75rem; font-size: 0.75rem; text-transform: uppercase;">
+                        <i class="fa-brands fa-whatsapp" style="font-size: 1rem;"></i>
+                        Checkout via WhatsApp
                     </button>
+                
+                    <!-- Capitec Pay Link Button -->
+                    <!-- TODO: Replace '#' in href with client's Capitec Pay link -->
+                    <a id="capitec-pay-link" href="#" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; padding: 0.75rem; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; text-decoration: none; background: linear-gradient(to right, #0070e0 0%, #004771 50%, #333334 100%); color: #e51718; border-radius: 0.375rem; border: 1px solid #006699; box-sizing: border-box; cursor: pointer;">
+                        <i class="fa-solid fa-building-columns" style="font-size: 1rem;"></i>
+                        Pay with Capitec Pay
+                    </a>
+        
+                    <!-- PayPal Link Button -->
+                    <!-- TODO: Replace '#' in href with client's PayPal.Me or payment link -->
+                    <a id="paypal-pay-link" href="#" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; padding: 0.75rem; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; text-decoration: none; background-color: #003087; color: #ffd140; border-radius: 0.375rem; box-sizing: border-box; cursor: pointer;">
+                        <i class="fa-brands fa-paypal" style="font-size: 1rem; color: #ffd140;"></i>
+                        Pay with PayPal
+                    </a>
+        
+                    <!-- Optional container if you later decide to use PayPal's dynamic JS SDK instead of a static link -->
+                    <div id="paypal-button-container"></div>
+                
+                    <p style="font-size: 0.625rem; color: var(--color-text-dim); text-align: center;">
+                        Orders processed instantly via WhatsApp or secure online payment.
+                    </p>
                 </div>
-                <div id="cart-items-container" style="padding-top: 1rem; padding-bottom: 1rem; display: flex; flex-direction: column; gap: 0.75rem; overflow-y: auto; max-height: 60vh;">
-                    <p style="font-size: 0.75rem; color: var(--color-text-muted); text-align: center; padding: 2rem 0; font-weight: 300;">Your bag is currently empty.</p>
-                </div>
-            </div>
-            <div style="border-top: 1px solid #1e293b; padding-top: 1rem; display: flex; flex-direction: column; gap: 0.75rem;">
-                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem; font-weight: 600;">
-                    <span style="color: #cbd5e1;">Total (Including SA Delivery):</span>
-                    <span id="cart-total" style="font-family: var(--font-serif); color: #fde047; font-size: 1.125rem;">R0</span>
-                </div>
-            
-                <!-- Existing WhatsApp Checkout Button -->
-                <button onclick="checkoutWhatsApp()" class="btn-whatsapp" style="justify-content: center; width: 100%; padding: 0.75rem; font-size: 0.75rem; text-transform: uppercase;">
-                    <i class="fa-brands fa-whatsapp" style="font-size: 1rem;"></i>
-                    Checkout via WhatsApp
-                </button>
-            
-                <!-- NEW: PayPal & Card Payment Container -->
-                <div id="paypal-button-container"></div>
-            
-                <p style="font-size: 0.625rem; color: var(--color-text-dim); text-align: center;">
-                    Orders processed instantly via WhatsApp or secure online payment.
-                </p>
-            </div>
-        </div>
     </div>
-
+        </div>
     
-    <!-- FLOATING WHATSAPP BUTTON -->
-    <a href="https://wa.me/27840530859?text=Hi%20The%20Guided%20Witch,%20I'd%20like%20to%20inquire%20about%20your%20services" target="_blank" class="floating-wa-btn" title="Chat on WhatsApp">
-        <i class="fa-brands fa-whatsapp" style="font-size: 1.5rem;"></i>
-    </a>
-    
-    <!-- JAVASCRIPT LOGIC -->
-    <script src="/mystic-javascript/mystic.js"></script>
-    <script src="/mystic-javascript/carousel-effect.js"></script>
-    <script src="/mystic-javascript/mystic-payment.js"></script>
+        <!-- FLOATING WHATSAPP BUTTON -->
+        <a href="https://wa.me/27840530859?text=Hi%20The%20Guided%20Witch,%20I'd%20like%20to%20inquire%20about%20your%20services" target="_blank" class="floating-wa-btn" title="Chat on WhatsApp">
+            <i class="fa-brands fa-whatsapp" style="font-size: 1.5rem;"></i>
+        </a>
+        
+        <!-- JAVASCRIPT LOGIC -->
+        <script src="/mystic-javascript/mystic.js"></script>
+        <script src="/mystic-javascript/carousel-effect.js"></script>
+        <script src="/mystic-javascript/mystic-payment.js"></script>
 
 </body>
 
